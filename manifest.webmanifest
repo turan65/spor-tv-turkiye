@@ -1,0 +1,10 @@
+{
+  "name": "Spor TV Türkiye",
+  "short_name": "Spor TV",
+  "description": "Resmî spor yayın kaynakları rehberi",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#080f1b",
+  "theme_color": "#080f1b"
+}
