@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080f1b"><link rel="manifest" href="/manifest.webmanifest"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><title>Spor TV Türkiye</title>
+<style>
+:root{color-scheme:dark;--bg:#080f1b;--panel:#111d2d;--panel2:#17263a;--line:#26374d;--muted:#8fa1b8;--green:#39d6a0;--white:#f4f7fb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:15px Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input{font:inherit}button{cursor:pointer}.app{max-width:1180px;margin:auto;min-height:100vh;padding:0 20px 90px}
+header{height:72px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #1d2b3e;gap:16px}
+.brand{font-weight:950;letter-spacing:.5px;font-size:20px}.brand span{color:var(--green)}.header-right{display:flex;align-items:center;gap:10px}.live-pill{font-size:11px;color:#8df0c7;border:1px solid #285c4d;background:#102a24;border-radius:30px;padding:7px 11px}
+.iconbtn{width:40px;height:40px;border-radius:13px;border:1px solid var(--line);background:var(--panel);color:#d9e4ef;font-size:18px}
+.hero{margin:23px 0 20px;min-height:230px;border:1px solid #294459;border-radius:23px;padding:28px;display:flex;align-items:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at 78% 50%,#1a6654 0,transparent 36%),linear-gradient(115deg,#14243a,#0e1b2b 60%,#102b2c)}
+.hero:after{content:"";position:absolute;width:230px;height:230px;border:1px solid #3a806e;border-radius:50%;right:7%;top:0;opacity:.3;box-shadow:0 0 0 25px #ffffff05,0 0 0 55px #ffffff04}
+.hero-content{position:relative;z-index:1;max-width:600px}.eyebrow{font-size:11px;letter-spacing:2px;color:var(--green);font-weight:900}.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.04;margin:12px 0}.hero p{color:#b1c0d0;line-height:1.6;max-width:520px;margin:0}.hero-tag{display:inline-flex;margin-top:18px;background:var(--green);color:#062016;font-weight:900;padding:10px 15px;border-radius:11px;font-size:13px}
+.toolbar{display:flex;align-items:center;gap:12px;margin:22px 0 15px}.searchbox{flex:1;position:relative}.searchbox span{position:absolute;left:15px;top:12px;color:#8193a9;font-size:18px}.search{width:100%;background:#101b2a;border:1px solid var(--line);border-radius:13px;padding:13px 14px 13px 43px;color:white;outline:none}.search:focus{border-color:#399b7d}
+.filters{display:flex;gap:8px;overflow:auto;padding:2px 0 13px;scrollbar-width:none}.filters::-webkit-scrollbar{display:none}.filter{white-space:nowrap;border:1px solid var(--line);background:#101b2a;color:#aebdd0;border-radius:30px;padding:9px 15px;font-size:13px}.filter.active{background:var(--green);border-color:var(--green);color:#061d16;font-weight:850}
+.section-title{display:flex;align-items:center;justify-content:space-between;margin:22px 0 13px}.section-title h2{font-size:19px;margin:0}.count{font-size:12px;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.channel{background:linear-gradient(145deg,#15253a,#101a29);border:1px solid #24374e;border-radius:18px;padding:15px;display:flex;align-items:center;gap:13px;min-width:0;transition:transform .15s,border-color .15s}.channel:hover{transform:translateY(-2px);border-color:#3d806c}.logo{width:54px;height:54px;flex:0 0 54px;border-radius:15px;display:grid;place-items:center;background:#203b4c;color:var(--green);font-size:23px;font-weight:950}.details{min-width:0;flex:1}.details strong{display:block;font-size:15px}.details small{display:block;color:var(--muted);font-size:12px;margin-top:5px;line-height:1.4}.actions{display:flex;align-items:center;gap:7px}.fav{border:1px solid #304158;background:#17263a;color:#b6c5d7;border-radius:10px;width:36px;height:36px;font-size:17px}.fav.on{color:#ffcf6b;border-color:#80632b;background:#30291b}.open{border:0;background:var(--green);color:#062016;font-weight:900;border-radius:10px;padding:10px 12px;font-size:12px;white-space:nowrap}
+.empty{grid-column:1/-1;padding:30px;text-align:center;border:1px dashed #304158;border-radius:16px;color:var(--muted)}
+.note{margin-top:22px;background:#251f14;border:1px solid #54452a;border-radius:14px;padding:14px 16px;color:#dfd0a8;font-size:12px;line-height:1.55}
+footer{margin-top:25px;padding-top:17px;border-top:1px solid #1e2b3d;color:#74869c;font-size:11px;line-height:1.7}
+.bottomnav{display:none}
+@media(max-width:680px){.app{padding:0 14px 95px}header{height:62px}.hero{min-height:205px;padding:22px;margin-top:16px;border-radius:19px}.hero:after{right:-100px}.cards{grid-template-columns:1fr}.channel{padding:13px}.toolbar{margin-top:17px}.bottomnav{display:flex;position:fixed;z-index:5;bottom:0;left:0;right:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#0d1725f2;backdrop-filter:blur(16px);border-top:1px solid #26364a;justify-content:space-around}.navitem{border:0;background:none;color:#8799ae;font-size:11px;display:grid;gap:4px;justify-items:center}.navitem b{font-size:19px}.navitem.active{color:var(--green)}}
+@media(min-width:681px){.app{padding-bottom:45px}}
+</style></head>
+<body><main class="app">
+<header><div class="brand">SPOR TV <span>TÜRKİYE</span></div><div class="header-right"><div class="live-pill">● CANLI YAYIN REHBERİ</div><button class="iconbtn" id="favShortcut" aria-label="Favoriler">♡</button></div></header>
+<section class="hero"><div class="hero-content"><div class="eyebrow">SPORUN ADRESİ</div><h1>Maç heyecanı<br>tek ekranda.</h1><p>Sevdiğin spor kanallarını keşfet, favorilerine ekle ve resmî canlı yayın sayfalarına tek dokunuşla ulaş.</p><div class="hero-tag">YAYINLARI KEŞFET&nbsp; ↗</div></div></section>
+<div class="toolbar"><div class="searchbox"><span>⌕</span><input class="search" id="search" placeholder="Kanal veya spor dalı ara..." autocomplete="off"></div></div>
+<nav class="filters" id="filters"><button class="filter active" data-view="all">Tümü</button><button class="filter" data-view="sports">Spor Kanalları</button><button class="filter" data-view="federation">Federasyon</button><button class="filter" data-view="favorites">♡ Favorilerim</button></nav>
+<div class="section-title"><h2 id="listTitle">Öne çıkan kanallar</h2><span class="count" id="count">4 kaynak</span></div>
+<section class="cards" id="channels" aria-live="polite"></section>
+<aside class="note"><b>Yayın bilgisi:</b> Bu uygulama bağımsız bir kanal rehberidir; yayınları barındırmaz ve ücretli içeriklerin erişim kısıtlamalarını aşmaz. İzleme, ilgili yayıncının resmî sayfasında ve kendi yayın koşulları kapsamında gerçekleşir.</aside>
+<footer>SPOR TV TÜRKİYE · Kanal rehberi<br>Favorilerin bu cihazda saklanır. Resmî yayın bağlantıları ve erişilebilirlikleri yayıncılar tarafından yönetilir.</footer>
+</main>
+<nav class="bottomnav"><button class="navitem active" data-view="all"><b>⌂</b>Ana Sayfa</button><button class="navitem" data-view="sports"><b>▣</b>Spor TV</button><button class="navitem" data-view="favorites"><b>♡</b>Favoriler</button></nav>
+<script>
+const channels=[
+{name:"TRT Spor",category:"Spor",description:"TRT'nin resmî canlı yayın sayfası",url:"https://www.trtspor.com.tr/canli-yayin-izle/trt-spor",mark:"T"},
+{name:"A Spor",category:"Spor",description:"A Spor resmî canlı yayın sayfası",url:"https://www.aspor.com.tr/video/canli-yayin",mark:"A"},
+{name:"TRT Spor Yıldız",category:"Spor",description:"TRT Spor Yıldız resmî canlı yayın sayfası",url:"https://www.trtspor.com.tr/canli-yayin-izle/trt-spor-yildiz",mark:"Y"},
+{name:"TVF Voleybol TV",category:"Federasyon",description:"Türkiye Voleybol Federasyonu resmî YouTube kanalı",url:"https://www.youtube.com/@tvfvoleyboltv",mark:"V"}
+];
+let view="all";let favorites=[];try{favorites=JSON.parse(localStorage.getItem("sporTvFavorites")||"[]")}catch(e){}
+const list=document.getElementById("channels"),search=document.getElementById("search");
+function setView(next){view=next;document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===view));document.getElementById("listTitle").textContent=view==="favorites"?"Favori kanallarım":view==="sports"?"Spor kanalları":view==="federation"?"Federasyon yayınları":"Öne çıkan kanallar";render()}
+function toggleFavorite(name){favorites=favorites.includes(name)?favorites.filter(x=>x!==name):[...favorites,name];try{localStorage.setItem("sporTvFavorites",JSON.stringify(favorites))}catch(e){}render()}
+function render(){const q=search.value.toLocaleLowerCase("tr");const shown=channels.filter(c=>(view!=="favorites"||favorites.includes(c.name))&&(view!=="sports"||c.category==="Spor")&&(view!=="federation"||c.category==="Federasyon")&&(c.name+" "+c.description+" "+c.category).toLocaleLowerCase("tr").includes(q));document.getElementById("count").textContent=shown.length+" kaynak";list.innerHTML=shown.length?shown.map(c=>{const fav=favorites.includes(c.name);return '<article class="channel"><div class="logo">'+c.mark+'</div><div class="details"><strong>'+c.name+'</strong><small>'+c.description+'</small></div><div class="actions"><button class="fav '+(fav?"on":"")+'" data-fav="'+c.name+'" aria-label="Favoriye ekle">'+(fav?"★":"☆")+'</button><button class="open" data-url="'+c.url+'">İZLE ↗</button></div></article>'}).join(""):'<div class="empty">Burada henüz kanal yok. Aramanı değiştirebilir veya tüm kanallara dönebilirsin.</div>';list.querySelectorAll("[data-fav]").forEach(b=>b.addEventListener("click",()=>toggleFavorite(b.dataset.fav)));list.querySelectorAll("[data-url]").forEach(b=>b.addEventListener("click",()=>window.open(b.dataset.url,"_blank","noopener,noreferrer")))}
+document.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>setView(b.dataset.view)));
+document.getElementById("favShortcut").addEventListener("click",()=>setView("favorites"));
+search.addEventListener("input",render);render();if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));}
+</script></body></html>
