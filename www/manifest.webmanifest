@@ -1,0 +1,8 @@
+{
+  "name": "Spor TV Türkiye",
+  "short_name": "Spor TV",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#080f1b",
+  "theme_color": "#080f1b"
+}
